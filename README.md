@@ -1,12 +1,28 @@
 # Harmonium for Mac
 
-Open **Harmonium.app** in this folder. The build targets Apple silicon and macOS 15 or later. It runs locally with no network, microphone, or global keyboard access.
+Play a harmonium with your Mac keyboard. On supported MacBooks, gently moving the lid pumps the bellows. You can also hold the space bar for air or let the app supply it automatically.
+
+![Harmonium playing Sa, Ga and Pa with the double reeds selected](docs/chord.png)
+
+## Build and open the app
+
+Use an Apple silicon Mac running macOS 15 or later with the macOS Command Line Tools and Swift 6.4. The app runs locally without network, microphone or global keyboard access.
+
+```sh
+git clone https://github.com/jhalashivendra/harmonium.git
+cd harmonium
+./build.sh && open Harmonium.app
+```
 
 ## Play your first note
 
-1. With **Hinge** selected, hold **Q** and gently move the screen a few degrees. Watch the air gauge rise. Movement in either direction adds air. Keep the lid comfortably open and never force it.
-2. Play **Q W E R T Y U I** for Sa Re Ga Ma Pa Dha Ni Sa. Try **Q + E + T** together. Notes fade as the stored air runs out, and chords use more air.
-3. Hold **Space** for air with the screen still. Choose **Auto** to play with both hands. If the hinge is unavailable, the app supplies air automatically and checks for reconnection.
+1. Hold **Space** and press **Q** to play Sa. Add **E** and **T** to play the chord shown above.
+2. For a scale, keep holding **Space** and play **Q W E R T Y U I** in order for Sa Re Ga Ma Pa Dha Ni Sa.
+3. To try the bellows, select **Hinge**, release **Space**, hold **Q** and gently move the screen a few degrees. Watch the air gauge rise. Movement in either direction adds air. Keep the lid comfortably open and never force it.
+
+Notes fade as the stored air runs out, and chords use more air. Choose **Auto** to play with both hands. If the hinge is unavailable, the app supplies air automatically and checks for reconnection.
+
+## Keyboard and controls
 
 | Control | What it does |
 | --- | --- |
@@ -27,9 +43,9 @@ Shortcuts follow physical QWERTY key positions while Harmonium is focused. Switc
 - If keys light up in silence, check the air gauge, the in-app volume and your Mac's output. Try holding Space and Q together. If audio is unavailable, select an output in System Settings and click **Retry audio**.
 - Hinge mode uses a read-only [IOKit feature report](https://developer.apple.com/documentation/iokit/1588659-iohiddevicegetreport) from the built-in sensor. The [lid report format](https://github.com/deepakness/LidAngle) is undocumented by Apple. Some models and restricted environments cannot read it. No calibration, elevated privileges or changes to normal lid sleep are required.
 
-## Build and verify
+## Development and tests
 
-Run `./build.sh` in the project folder with the Swift 6.4 toolchain and macOS Command Line Tools. It compiles an optimized executable, assembles the app bundle and applies a local ad hoc signature. Reopen the app to pick up a new build.
+`./build.sh` compiles an optimized executable, assembles the app bundle and applies a local ad hoc signature. Reopen the app to pick up a new build.
 
 - `./test.sh` runs deterministic key, bellows and offline audio checks.
 - `./test.sh --window` also uses a normal macOS desktop session to test the window, keyboard events, audio output initialization and hinge status. Test notes are muted. App-only snapshots go in `.build/`.
